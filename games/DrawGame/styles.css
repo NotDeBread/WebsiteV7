@@ -1,6 +1,10 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 @import url('https://fonts.googleapis.com/css2?family=Margarine&display=swap');
 
+:root {
+    --bouncy: cubic-bezier(0,2,.75,1);
+}
+
 body {
     font-family: "Poppins", sans-serif;
 }
@@ -14,14 +18,55 @@ input:focus, textarea:focus {
     outline: none;
 }
 
+input[type="checkbox"] {
+    appearance: none;
+    min-width: 20px;
+    min-height: 20px;
+    max-width: 20px;
+    max-height: 20px;
+    border: 2px solid white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    background-color: transparent;
+}
+
+input[type="checkbox"]::before {
+    content: "";
+    width: 0px;
+    height: 0px;
+    background-color: white;
+    transition: width var(--bouncy) 250ms, height var(--bouncy) 250ms;
+}
+
+input[type="checkbox"]:checked::before {
+    width: 10px;
+    height: 10px;
+}
+
+@keyframes pulse {
+    from {
+        scale: 1.25;
+    }
+}
+
+#main {
+    overflow-x: hidden;
+    width: 100dvw;
+    height: 100dvh;
+    position: relative;
+    margin: 0;
+}
+
 .menu {
-    transition: opacity ease-in-out 500ms;
+    transition: translate ease-in-out 500ms;
     position: absolute;
     top: 0;
     left: 0;
     width: 100dvw;
     height: 100dvh;
-    opacity: 0;
+    translate: 100dvw 0;
     pointer-events: none;
 }
 
@@ -38,13 +83,180 @@ input:focus, textarea:focus {
     font-size: 2em;
 }
 
-#body {
+.body {
     display: flex;
     justify-content: center;
 }
 
+#settingsContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+#settings {
+    background-color: rgb(0,0,0,0.5);
+    width: 350px;
+    min-height: 50px; 
+}
+
 #namesInput {
-    width: 200px;
+    width: calc(100% - 10px);
     height: 100px;
     resize: none;
+    background-color: transparent;
+    color: white;
+    padding: 0 5px;
+}
+
+.setting {
+    display: flex;
+    padding: 0px 5px;
+    justify-content: space-between;
+}
+
+.setting input {
+    width: 100px;
+    text-align: right;
+    background-color: transparent;
+    color: white;
+}
+
+.boxTitle {
+    rotate: -15deg;
+    translate: -25px 5px;
+    font-size: 20px;
+    height: 0;
+    width: 0;
+    font-family: "Margarine", sans-serif;
+}
+
+#rosterCount, #versionNumber {
+    text-align: right;
+    font-family: "Margarine", sans-serif;
+    color: grey;
+}
+
+#roster {
+    background-color: rgb(0,0,0,0.5);
+    width: 250px;
+    min-height: 50px;
+    display: flex;
+    flex-direction: column;
+    max-height: 500px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+#roster player {
+    padding: 0px 5px;
+}
+
+#roster player:nth-child(even) {
+    background-color: rgb(255,255,255,0.1);
+}
+
+
+
+
+
+
+
+
+#menu-game {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game {
+    width: 100%;
+    height: 0px;
+    backdrop-filter: invert();
+    overflow: hidden;
+    color: black;
+    transition: height cubic-bezier(.5,0,.5,1) 500ms;
+}
+
+#partCounterContainer {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    line-height: 1;
+    transition: height cubic-bezier(.5,0,.5,1) 500ms;
+}
+
+#partCount {
+    transition: opacity ease-in-out 500ms;
+}
+
+#partLabel {
+    font-size: 2em;
+    font-family: "Margarine", sans-serif;
+}
+
+#matchmakingContainer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity ease-in-out 500ms;
+}
+
+.matchmakingListContainer {
+    mask-image: linear-gradient(rgba(0,0,0,0), black 25%, black 75%, transparent);
+    height: 140px;
+    overflow: hidden;
+}
+
+.matchmakingList {
+    display: flex;
+    flex-direction: column;
+}
+
+.matchmakingList div {
+    width: 200px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+}
+
+#matchmakingLeft div {
+    justify-content: end;
+}
+
+#matchmakingCenter {
+    height: 140px;
+    width: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#matchmakingCenter div {
+    min-width: 0px;
+    width: 0px;
+    height: 20px;
+    border-top: 2px solid grey;
+    border-bottom: 2px solid grey;
+    animation: matchmakingCenterGrow 500ms ease-in-out 1 forwards;
+}
+
+@keyframes matchmakingCenterGrow {
+    from {
+        min-width: 0px;
+        width: 0px;
+    }
+    to {
+        min-width: 100dvw;
+        width: 100dvw;
+    }
 }

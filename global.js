@@ -7,9 +7,16 @@ const defaultData = {
 
     fellaClicks: 0,
     achievementsGot: [],
+
+    lastPageDate: 0,
 }
 const data = JSON.parse(localStorage.getItem("DeBreadsSpace")) ?? defaultData
 
+if(Date.now() - data.lastPageDate <= 2500 && DeBread.randomNum(1,5) === 5) {
+    window.open('https://deltarune.com/man/','_self')
+}
+data.lastPageDate = Date.now()
+saveData()
 setInterval(saveData, 5000);
 
 //Save updater, by RedJive2
@@ -322,6 +329,10 @@ const achievements = {
     holiday: {
         name: 'Don\'t you have anything better to do?',
         desc: 'Visit during a holiday.'
+    },
+    seeThat: {
+        name: 'Did you guys see that',
+        desc: '👀'
     },
     aRealOne: {
         name: 'A real one',

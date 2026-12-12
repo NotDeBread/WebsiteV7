@@ -17,20 +17,110 @@
     </div>
 
     <div id="main">
-        <div id="menu-main" class="menu" style="opacity: 1; pointer-events: unset;">
+        <div id="menu-main" class="menu" style="translate: 0 0; pointer-events: unset;">
             <div id="titleContainer">
                 <div class="shakeyText" id="titleText">Draw Game</div>
                 <span>By Fella 🦝</span>
             </div>
         
-            <div id="body">
-                <textarea placeholder="Names here, separated by commas." id="namesInput"></textarea>
+            <div class="body" style="display: flex; gap: 100px;">
+                <div>
+                    <div id="settingsContainer">
+                        <div class="boxTitle">Settings</div>
+                        <div id="versionNumber">v0</div>
+                        <div id="settings">
+                            <b style="padding: 0px 5px;">Players</b>
+                            <textarea placeholder="Type names here, separated by commas." id="namesInput"></textarea>
+
+                            <div class="setting">
+                                <span>Manual Mode</span>
+                                <input type="checkbox">
+                            </div>
+                            <div class="setting manualOff">
+                                <span>Rounds</span>
+                                <input placeholder="5">
+                            </div>
+                            <div class="setting manualOff">
+                                <span>Round Duration (Seconds)</span>
+                                <input placeholder="120">
+                            </div>
+
+                            <div style="display: flex; justify-content: center; padding: 10px;"> 
+                                <button id="startButton" onclick="startGame()">START</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div id="rosterContainer">
+                        <div class="boxTitle">Roster</div>
+                        <div id="rosterCount">0 Players</div>
+                        <div id="roster"></div>
+                    </div>
+                </div>
             </div>
         </div>
         <div id="menu-game" class="menu">
-            <span>gaming</span>
+            <div id="game">
+                <div id="partCounterContainer">
+                    <span id="partCount">Part 1/5</span>
+                    <b id="partLabel">Matchmaking</b>
+                </div>
+                <div id="matchmakingContainer">
+                    <div class="matchmakingListContainer">
+                        <div id="matchmakingLeft" class="matchmakingList">
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                        </div>
+                    </div>
+
+                    <div id="matchmakingCenter">
+                        <div></div>
+                    </div>
+                    <div class="matchmakingListContainer">
+                        <div id="matchmakingRight" class="matchmakingList">
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                            <span>Bread</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+
+    <img src="/media/guy.png" style="position: fixed; bottom: 0px; left: 25px; width: 100px; image-rendering: unset;">
 
     <script src="/DeBread.js"></script>
     <script src="/global.js"></script>

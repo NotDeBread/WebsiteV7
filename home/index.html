@@ -23,6 +23,12 @@
         <span>Some sample text</span>
     </div>
 
+    <div id="skeletonContainer">
+        <div id="skeleton">
+
+        </div>
+    </div>
+
     <div id="achievementNotiContainer"></div>
     <button id="achievementsButton" onclick="openAchievements()"><img src="../media/icons/achievement.png"></button>
     <div id="achievementsContainer">
@@ -62,7 +68,7 @@
     <div id="main">
         <div id="dbTitleContainer">
             <div id="dbTitle" style="height: 35px;">DeBread's Space</div>
-            <span><a href="https://github.com/NotDeBread/WebsiteV7" target="_blank" style="color: white;">v7-pre17</a> - The rebrand is real</span>
+            <span><a href="https://github.com/NotDeBread/WebsiteV7" target="_blank" style="color: white;">v7-pre18</a> - The rebrand is real</span>
         </div>
         <div id="innerMain">
             <div class="mainSection">
@@ -232,7 +238,7 @@
                                 <img src="../media/projectImages/winnieAccumulator.png">
                             </div>
                         </div>
-                        <div class="featuredProject">
+                        <!-- <div class="featuredProject">
                             <div style="padding: 5px; display: flex; flex-direction: column; justify-content: space-between;">
                                 <div class="featuredProjectTitle">
                                     <div style="display: flex; gap: 5px;">
@@ -253,7 +259,7 @@
                             <div class="featuredProjectImageContainer">
                                 <img src="../media/projectImages/fellashub.png">
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
                 <a class="adContainer" href="../chud/" target="_blank" style="background-image: url(../media/notads/0BG.gif); background-size: cover; background-position: center;">
@@ -390,7 +396,13 @@
                         </div>
 
                         <a target="_blank" href="../games/GooberShooter2/">Goober Shooter 2 [PLAYTEST]</a>
-                        <a target="_blank" href="../FellasHub/">Fella's Hub</a>
+                        <a target="_blank" href="../FellasHub/" style="display: flex; justify-content: space-between;">
+                            Fella's Hub
+                            <div id="serverMemberCount" style="color: grey;">
+                                <div style="width: 5px; height: 5px; border-radius: 50%; background-color: grey;" id="onlineMemberCircle"></div>
+                                <span id="onlineMemberCount">fetching...</span>
+                            </div>
+                        </a>
                         <a target="_blank" href="../games/GooberShooter/">Goober Shooter</a>
                         <a target="_blank" href="../games/WinnieAccumulator/">Winnie Accumulator</a>
                         <div class="genericHeader">

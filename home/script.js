@@ -908,6 +908,28 @@ function rollRandomImage() {
     }, 1000);
 } rollRandomImage()
 
+function triggerSkeleton() {
+    DeBread.playSound('/media/audio/skeleton.wav', 0.25)
+    for(let i = 0; i < 16; i++) {
+        setTimeout(() => {
+            doge('skeleton').style.backgroundPosition = `-${(i % 4) *  100}% -${Math.floor(i / 4) * 100}%`
+        }, i * 25);
+    }
+
+    getAchievement('seeThat')
+    realClick()
+
+    setTimeout(() => {
+        fellaClick('Did you fucking see that',true) 
+    }, 1000);
+}
+
+setInterval(() => {
+    if(DeBread.randomNum(1,10000) === 1) {
+        triggerSkeleton()
+    }
+}, 1000);
+
 // function updateServerCountdown() {
 //     const milliseconds = 1768348800000 + 86400000 - Date.now()
 //     const days = Math.floor(milliseconds / 86400000)
